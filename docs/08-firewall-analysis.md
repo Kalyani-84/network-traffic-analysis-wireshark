@@ -186,6 +186,19 @@ not examined.
 - Security evidence collection
 - Technical investigation documentation
 
+## Additional Firewall Observations
+
+- The active network profile was identified as Public.
+- Application-related inbound rules for AnyDesk,
+  Flask, MySQL and Apache were observed.
+- Some inbound rules allowed traffic on specific ports.
+- The configured firewall log file was not present
+  during the earlier investigation.
+
+These observations require further contextual review.
+An inbound allow rule does not automatically establish
+that a service is exposed to the internet.
+
 ## 9. Conclusion
 
 Windows Defender Firewall was enabled for all
