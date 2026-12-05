@@ -1,37 +1,71 @@
-# Network Investigation and Connection Analysis
+# Project Documentation
 
-## Objective
-Investigate active network connections, listening ports, associated processes, and network interface configuration on a Windows system.
+This directory contains practical investigations,
+technical analysis, screenshot evidence and security
+findings from the Network Traffic Analysis Lab.
 
-## Activities Performed
+## Documentation Index
 
-### 1. Listening Ports
-- Examined listening TCP ports using Windows PowerShell.
-- Identified services associated with ports `5985`, `47001`, `7680`, and `8884`.
-- Used process IDs to investigate associated services.
+| No. | Investigation | Documentation |
+|---|---|---|
+| 01 | Lab Environment Setup | [View](01-lab-setup.md) |
+| 02 | DNS Traffic Analysis | [View](02-dns-analysis.md) |
+| 03 | TCP and UDP Analysis | [View](03-tcp-udp-analysis.md) |
+| 04 | TLS Traffic Analysis | [View](04-tls-analysis.md) |
+| 05 | Nmap Network Scanning | [View](05-nmap-analysis.md) |
+| 06 | PowerShell Security Analysis | [View](06-powershell-analysis.md) |
+| 07 | Security Investigation Report | [View](07-security-investigation-report.md) |
 
-### 2. Active Network Connections
-- Examined established TCP connections.
-- Identified processes associated with selected connections.
-- Observed HTTPS communication over port `443`.
-- Observed connections to an IPv6 DNS server on port `53` in the `TIME_WAIT` state.
+## Tools Used
 
-### 3. Network Interface Analysis
-- Inspected network adapters and IP configuration.
-- Identified the active Wi-Fi interface.
-- Examined IPv4, IPv6, gateway, and DNS configuration.
-- Identified VMware virtual network adapters.
+- Wireshark
+- Nmap
+- Windows PowerShell
+- Windows Firewall
+- Windows Operating System
 
-### 4. DNS Configuration
-- Tested DNS resolution for `google.com` and `tryhackme.com`.
-- Inspected configured DNS-over-HTTPS server mappings.
-- Confirmed that configured DoH mappings alone do not prove active DoH usage.
+## Technical Skills Demonstrated
 
-## Key Learning Outcomes
-- Investigate listening ports and active connections.
-- Correlate process IDs with running applications.
-- Understand IPv4 and IPv6 network configuration.
-- Examine DNS settings and resolution behavior.
+- Network packet analysis
+- DNS query and response investigation
+- TCP three-way handshake analysis
+- TCP retransmission investigation
+- TLS handshake and encryption analysis
+- Network host discovery
+- Port scanning and service identification
+- Windows process investigation
+- Digital signature verification
+- Security findings and risk assessment
+- SOC investigation documentation
 
-## Conclusion
-This investigation demonstrated how Windows networking tools can support basic SOC-level endpoint and network analysis.
+## Key Security Findings
+
+- Potential DNS software version disclosure.
+- TCP retransmissions and incomplete connections.
+- Identification of listening TCP ports.
+- Correlation of Nmap results with Windows processes.
+- Preliminary process legitimacy verification.
+
+No malicious activity was confirmed within the
+scope of the investigation.
+
+## Screenshot Evidence
+
+Practical screenshots are available in the
+[screenshots directory](screenshots/).
+
+Sensitive network identifiers have been redacted
+where necessary for public documentation.
+
+## Additional Documentation
+
+- [Windows Firewall Analysis](windows-firewall-analysis.md)
+- [Commands Reference](commands-reference.md)
+- [Network Investigation](network-investigation.md)
+- [Findings and Observations](findings-and-observations.md)
+
+## Ethical Considerations
+
+All practical activities were conducted within
+an authorized local lab environment for
+educational and cybersecurity training purposes.
