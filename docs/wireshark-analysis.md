@@ -1,31 +1,158 @@
 # Wireshark Traffic Analysis
 
 ## Objective
-Analyze captured network traffic to understand communication between devices and identify commonly used protocols.
 
-## Activities Performed
+To analyze network traffic, understand network
+protocols, and investigate network communication
+from a SOC Analyst perspective.
 
-### 1. DNS Analysis
+## Tools Used
+
+- Wireshark
+- Windows
+
+## 1. DNS Analysis
+
+### Activities Performed
+
 - Applied the `dns` display filter.
 - Inspected DNS queries and responses.
-- Examined a DNS TXT query for `version.bind`.
-- Observed the response identifying `dnsmasq-2.51`.
+- Examined A, AAAA and TXT records.
+- Investigated a TXT query for `version.bind`.
 
-### 2. TLS Analysis
-- Inspected TLS Client Hello packets.
-- Examined the Server Name Indication (SNI).
-- Observed a Client Hello containing `tryhackme.com`.
+### Findings
 
-### 3. TCP and UDP Analysis
-- Inspected TCP and UDP packets.
-- Examined source and destination addresses and ports.
-- Practiced filtering traffic by protocol and port.
+- DNS server reported `dnsmasq-2.51`.
+- Query type: TXT.
+- Query class: CHAOS (CH).
+- Destination port: 53.
+- Response time: 3.5147 milliseconds.
+
+### Evidence
+
+![DNS Analysis](screenshots/wireshark-dns-analysis.png)
+
+### Security Significance
+
+DNS version queries may reveal software
+information useful for reconnaissance.
+However, this alone does not confirm an attack.
+
+## 2. TCP Three-Way Handshake
+
+### Activities Performed
+
+- Inspected TCP connection establishment.
+- Applied the `tcp.stream eq 1` display filter.
+- Examined SYN, SYN-ACK and ACK packets.
+
+### Findings
+
+| Packet | TCP Flag | Description |
+|---|---|---|
+| 8 | SYN | Client requests connection |
+| 11 | SYN-ACK | Server acknowledges |
+| 12 | ACK | Connection established |
+
+- Client port: 52457.
+- Server port: 443.
+- Packet 13 contained a TLS Client Hello.
+
+### Security Significance
+
+Understanding normal TCP connection establishment
+helps analysts investigate unusual or incomplete
+connection attempts.
+
+## 3. UDP Traffic Analysis
+
+### Activities Performed
+
+- Inspected UDP traffic on port 53.
+- Examined DNS queries and responses.
+
+### Findings
+
+- DNS communication was observed over UDP.
+- UDP does not require a TCP-style handshake.
+
+### Security Significance
+
+UDP traffic analysis helps analysts investigate
+DNS activity and unusual communication patterns.
+
+## 4. TLS Traffic Analysis
+
+### Display Filters
+
+- `tls.handshake.type == 1`
+- `tls.handshake.type == 2`
+
+### Activities Performed
+
+- Inspected TLS Client Hello.
+- Inspected TLS Server Hello.
+- Examined Server Name Indication (SNI).
+- Examined offered cipher suites.
+- Used Follow TCP Stream.
+
+### Findings
+
+- Observed SNI containing `tryhackme.com`.
+- Observed HTTPS communication on TCP port 443.
+- Inspected TLS encryption-related metadata.
+- Observed encrypted application traffic.
+
+### Evidence
+
+![TLS Client Hello](screenshots/wireshark-tls-client-hello.png)
+
+### Security Significance
+
+TLS metadata can help analysts investigate
+network connections without decrypting
+application traffic.
+
+## 5. TCP Retransmission Analysis
+
+### Findings
+
+- Packet 3407 contained a SYN.
+- Packet 3408 contained a SYN-ACK.
+- Packets 3460, 3507 and 3575 contained
+  SYN-ACK retransmissions.
+- The final ACK was not visible in the
+  examined screenshot.
+
+### Security Significance
+
+Repeated SYN-ACK packets may indicate
+connection problems, packet loss, filtering
+or scanning activity.
+
+Additional investigation is required before
+classifying the activity as malicious.
 
 ## Key Learning Outcomes
-- Understand how DNS queries and responses work.
-- Identify TLS Client Hello packets.
-- Read source and destination information.
-- Use Wireshark display filters to investigate network traffic.
+
+- Network packet analysis.
+- DNS query and response investigation.
+- TCP connection establishment.
+- UDP traffic inspection.
+- TLS handshake analysis.
+- TCP retransmission investigation.
+- Network security monitoring.
+- Evidence-based security documentation.
 
 ## Conclusion
-Wireshark provided practical experience in inspecting network communications and understanding protocol-level activity from a network security monitoring perspective.
+
+This project demonstrates practical network
+traffic analysis using Wireshark.
+
+The investigation identified normal network
+communication, DNS software version disclosure
+and TCP retransmission patterns.
+
+These observations provide foundational
+skills for SOC monitoring and network
+security investigations.
