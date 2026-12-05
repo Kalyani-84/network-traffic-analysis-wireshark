@@ -1,26 +1,69 @@
-# Network Traffic Analysis Lab using Wireshark
+# Network Traffic Analysis & Security Monitoring Lab
 
 ## Project Overview
-This project focuses on practical network traffic analysis and basic network security investigation using Wireshark, Nmap, and Windows PowerShell.
 
-The objective is to understand network communication, identify network services, inspect traffic, and investigate potentially suspicious activity from a SOC analyst's perspective.
+A hands-on cybersecurity project focused on network traffic analysis, packet inspection, network reconnaissance, and security monitoring using Wireshark, Nmap, and PowerShell.
 
-## Tools Used
-- Wireshark
-- Nmap
-- Windows PowerShell
-- Windows Defender Firewall
+This project aims to develop practical skills required for an entry-level SOC Analyst.
 
-## Project Objectives
-- Analyze DNS queries and responses.
-- Inspect TCP, UDP, and TLS traffic.
-- Identify hosts and open ports using Nmap.
-- Examine listening ports and active network connections.
-- Review Windows Firewall configuration.
-- Document observations and security findings.
+## Objectives
+
+- Understand network protocols and communication.
+- Capture and analyze network packets.
+- Identify open ports and network services.
+- Monitor active network connections.
+- Understand potential network security threats.
+
+## Tools and Technologies
+
+| Tool | Purpose |
+|---|---|
+| Wireshark | Network packet analysis |
+| Nmap | Network reconnaissance |
+| PowerShell | Network connection monitoring |
+| Windows Defender Firewall | Firewall configuration analysis |
+
+## Lab Environment
+
+- Operating System: Windows
+- Network: Authorized personal network
+- Environment: Controlled learning lab
+
+## Practical Activities
+
+| Activity | Description |
+|---|---|
+| DNS Analysis | Inspect DNS queries and responses |
+| TCP/UDP Analysis | Examine transport layer protocols |
+| TLS Analysis | Inspect encrypted traffic metadata |
+| Nmap Scanning | Identify open ports and services |
+| PowerShell Analysis | Monitor network connections |
+| Firewall Analysis | Review firewall configurations |
+
+## SOC Analyst Relevance
+
+- Network security monitoring
+- Packet-level investigation
+- Network reconnaissance
+- Threat identification
+- Security documentation
+
+## Documentation
+
+Detailed practical documentation is available in the [docs](./docs) folder.
+
+## Future Enhancements
+
+- TCP three-way handshake analysis
+- Port scan detection
+- Suspicious DNS traffic investigation
+- Security incident investigation report
+- SIEM integration
 
 ## Project Status
-Practical lab activities completed. Documentation and analysis are being organized.
 
-## Disclaimer
-This project was conducted in a controlled personal lab environment. Findings are educational and should not be interpreted as proof of malicious activity without further investigation.
+In progress: practical documentation and security investigations.
+
+## Ethical Disclaimer
+
+All activities are performed on authorized systems and networks for educational purposes only.
