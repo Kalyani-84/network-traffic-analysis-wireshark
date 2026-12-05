@@ -18,6 +18,14 @@ reports from the Network Traffic Analysis Lab.
 | 08 | Windows Firewall Analysis | [View](08-firewall-analysis.md) |
 | 09 | Port Scan Detection | [View](09-port-scan-detection.md) |
 
+## Additional Documentation
+
+| Document | Purpose |
+|---|---|
+| [Commands Reference](commands-reference.md) | Security commands and Wireshark filters |
+| [Findings and Observations](findings-and-observations.md) | Consolidated security findings |
+| [Wireshark Analysis](wireshark-analysis.md) | Detailed packet analysis overview |
+
 ## Tools Used
 
 - Wireshark
