@@ -2,9 +2,7 @@
 
 ## Objective
 
-To analyze network traffic, understand network
-protocols, and investigate network communication
-from a SOC Analyst perspective.
+To analyze network traffic, understand network protocols, and investigate network communication from a SOC Analyst perspective.
 
 ## Tools Used
 
@@ -32,11 +30,11 @@ from a SOC Analyst perspective.
 
 ![DNS Analysis](screenshots/wireshark-dns-analysis.png)
 
+*Figure 1: DNS queries and responses captured using Wireshark.*
+
 ### Security Significance
 
-DNS version queries may reveal software
-information useful for reconnaissance.
-However, this alone does not confirm an attack.
+DNS version queries may reveal software information useful for reconnaissance. However, this alone does not confirm an attack.
 
 ## 2. TCP Three-Way Handshake
 
@@ -58,11 +56,15 @@ However, this alone does not confirm an attack.
 - Server port: 443.
 - Packet 13 contained a TLS Client Hello.
 
+### Evidence
+
+![TCP Three-Way Handshake](screenshots/tcp-three-way-handshake.png)
+
+*Figure 2: Successful TCP connection establishment showing SYN, SYN-ACK and ACK packets.*
+
 ### Security Significance
 
-Understanding normal TCP connection establishment
-helps analysts investigate unusual or incomplete
-connection attempts.
+Understanding normal TCP connection establishment helps analysts investigate unusual or incomplete connection attempts.
 
 ## 3. UDP Traffic Analysis
 
@@ -78,8 +80,7 @@ connection attempts.
 
 ### Security Significance
 
-UDP traffic analysis helps analysts investigate
-DNS activity and unusual communication patterns.
+UDP traffic analysis helps analysts investigate DNS activity and unusual communication patterns.
 
 ## 4. TLS Traffic Analysis
 
@@ -99,7 +100,7 @@ DNS activity and unusual communication patterns.
 ### Findings
 
 - Observed SNI containing `tryhackme.com`.
-- Observed HTTPS communication on TCP port 443.
+- Observed HTTPS-related communication on TCP port 443.
 - Inspected TLS encryption-related metadata.
 - Observed encrypted application traffic.
 
@@ -107,11 +108,11 @@ DNS activity and unusual communication patterns.
 
 ![TLS Client Hello](screenshots/wireshark-tls-client-hello.png)
 
+*Figure 3: TLS Client Hello packets displaying destination domain information through SNI.*
+
 ### Security Significance
 
-TLS metadata can help analysts investigate
-network connections without decrypting
-application traffic.
+TLS metadata can help analysts investigate network connections without decrypting application traffic.
 
 ## 5. TCP Retransmission Analysis
 
@@ -119,19 +120,14 @@ application traffic.
 
 - Packet 3407 contained a SYN.
 - Packet 3408 contained a SYN-ACK.
-- Packets 3460, 3507 and 3575 contained
-  SYN-ACK retransmissions.
-- The final ACK was not visible in the
-  examined screenshot.
+- Packets 3460, 3507 and 3575 contained SYN-ACK retransmissions.
+- The final ACK was not visible in the examined screenshot.
 
 ### Security Significance
 
-Repeated SYN-ACK packets may indicate
-connection problems, packet loss, filtering
-or scanning activity.
+Repeated SYN-ACK packets may indicate connection problems, packet loss, filtering or scanning activity.
 
-Additional investigation is required before
-classifying the activity as malicious.
+Additional investigation is required before classifying the activity as malicious.
 
 ## Key Learning Outcomes
 
@@ -146,13 +142,8 @@ classifying the activity as malicious.
 
 ## Conclusion
 
-This project demonstrates practical network
-traffic analysis using Wireshark.
+This project demonstrates practical network traffic analysis using Wireshark.
 
-The investigation identified normal network
-communication, DNS software version disclosure
-and TCP retransmission patterns.
+The investigation identified normal network communication, DNS software version disclosure and TCP retransmission patterns.
 
-These observations provide foundational
-skills for SOC monitoring and network
-security investigations.
+These observations provide foundational skills for SOC monitoring and network security investigations.
